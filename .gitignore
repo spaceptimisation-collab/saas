@@ -43,3 +43,9 @@ next-env.d.ts
 # uploads
 /public/uploads/*
 !/public/uploads/.gitkeep
+
+# SQLite database (generated at runtime via seed)
+/data/*.db
+/data/*.db-journal
+/data/*.db-wal
+/data/*.db-shm
