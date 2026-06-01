@@ -1,0 +1,33 @@
+---
+// Wordmark Glow Rock — "GLOW" en dégradé glow, "ROCK" en plein, point d'éclat.
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 196 32"
+  role="img"
+  aria-label="Glow Rock"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id="glowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffdb94" />
+      <stop offset="100%" stop-color="#f6a93b" />
+    </linearGradient>
+  </defs>
+  <text
+    x="0"
+    y="24"
+    font-family="Sora Variable, sans-serif"
+    font-size="26"
+    font-weight="800"
+    letter-spacing="-1"
+  >
+    <tspan fill="url(#glowGrad)">Glow</tspan><tspan fill="#f6f6f9"> Rock</tspan>
+  </text>
+  <circle cx="188" cy="9" r="3.5" fill="#1ec9e0" />
+</svg>

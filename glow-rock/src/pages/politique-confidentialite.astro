@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import { NAP } from "@/lib/site";
+
+const lang = "fr" as const;
+const prose =
+  "mx-auto mt-8 max-w-3xl space-y-4 text-rock-300 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-rock-50 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_p]:leading-relaxed [&_strong]:text-rock-100";
+---
+
+<BaseLayout
+  title="Politique de confidentialité"
+  description="Politique de confidentialité de Glow Rock : données collectées, finalités, durée de conservation et vos droits (RGPD)."
+  path="/politique-confidentialite/"
+  noindex={true}
+>
+  <Breadcrumbs items={[{ name: "Politique de confidentialité", href: "/politique-confidentialite/" }]} />
+  <section class="container-page py-12">
+    <h1 class="text-4xl font-extrabold">Politique de confidentialité</h1>
+    <div class={prose}>
+      <p class="text-sm text-rock-500">⚠️ Modèle conforme RGPD à valider avec vos informations réelles (et idéalement un conseil juridique).</p>
+
+      <h2>Responsable du traitement</h2>
+      <p>[À REMPLACER : raison sociale], joignable à {NAP.email}.</p>
+
+      <h2>Données collectées</h2>
+      <p>Via le formulaire de contact : nom, email professionnel, entreprise (facultatif) et message. Aucune donnée sensible n'est demandée.</p>
+
+      <h2>Finalités</h2>
+      <ul>
+        <li>Répondre à vos demandes et établir un devis.</li>
+        <li>Mesure d'audience anonymisée (uniquement après votre consentement).</li>
+      </ul>
+
+      <h2>Base légale</h2>
+      <p>Votre consentement et/ou l'intérêt légitime à répondre à une demande commerciale.</p>
+
+      <h2>Durée de conservation</h2>
+      <p>[À REMPLACER : ex. 3 ans à compter du dernier contact.]</p>
+
+      <h2>Destinataires</h2>
+      <p>Vos données ne sont jamais vendues. Elles peuvent être traitées par nos sous-traitants techniques (hébergeur, outil de formulaire). [À REMPLACER : liste.]</p>
+
+      <h2>Vos droits</h2>
+      <p>Accès, rectification, effacement, opposition, portabilité et limitation. Pour les exercer : {NAP.email}. Vous pouvez aussi saisir la CNIL.</p>
+    </div>
+  </section>
+</BaseLayout>

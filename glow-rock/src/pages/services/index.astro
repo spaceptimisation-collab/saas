@@ -1,0 +1,51 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import CTASection from "@/components/CTASection.astro";
+import Faq from "@/components/Faq.astro";
+import { SERVICES } from "@/lib/site";
+
+
+const faqItems = [
+  { q: "Puis-je combiner plusieurs services ?", a: "Oui. La plupart de nos accompagnements combinent 2 à 3 leviers cohérents (par ex. SEO + contenu, ou Ads + social) pour maximiser l'impact." },
+  { q: "Proposez-vous des prestations à la carte ?", a: "Oui, selon votre maturité : audit ponctuel, accompagnement récurrent ou projet cadré. Nous adaptons le format à vos objectifs." },
+];
+---
+
+<BaseLayout
+  title="Services de marketing — SEO, social, vidéo, Ads"
+  description="Découvrez les services de Glow Rock : SEO, social media, production vidéo & YouTube, et publicité en ligne. Des leviers orientés résultats pour votre croissance."
+  path="/services/"
+>
+  <Breadcrumbs items={[{ name: "Services", href: "/services/" }]} />
+
+  <section class="container-page py-12">
+    <p class="eyebrow">Page pilier</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-extrabold sm:text-5xl">Nos services de marketing</h1>
+    <p class="mt-5 max-w-2xl text-lg text-rock-300">
+      Des leviers complémentaires, pensés pour des objectifs business précis : visibilité,
+      acquisition, engagement et conversion. Chaque service dispose d'une page dédiée.
+    </p>
+  </section>
+
+  <section class="container-page pb-8" aria-label="Liste des services">
+    <ul class="grid gap-6 md:grid-cols-2">
+      {SERVICES.map((s) => (
+        <li class="card reveal flex flex-col p-8">
+          <span class="text-3xl" aria-hidden="true">{s.icon}</span>
+          <h2 class="mt-4 text-2xl font-bold">
+            <a href={`/services/${s.slug}/`} class="hover:text-glow-400">{s.title.fr}</a>
+          </h2>
+          <p class="mt-2 text-glow-400">{s.tagline.fr}</p>
+          <p class="mt-3 flex-1 text-rock-400">{s.benefit.fr}</p>
+          <a href={`/services/${s.slug}/`} class="btn btn-secondary mt-6 self-start text-sm">
+            Découvrir {s.title.fr}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Faq items={faqItems} lang="fr" />
+  <CTASection />
+</BaseLayout>

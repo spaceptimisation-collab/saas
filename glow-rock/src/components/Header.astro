@@ -1,0 +1,98 @@
+---
+import Logo from "@/components/Logo.astro";
+import { NAV } from "@/lib/site";
+import { getLangFromUrl, useTranslations, localizePath, type UIKey } from "@/i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const current = Astro.url.pathname;
+
+const navItems = NAV.map((item) => ({
+  href: localizePath(item.href, lang),
+  label: t(`nav.${item.key}` as UIKey),
+  active: current.startsWith(localizePath(item.href, lang)),
+}));
+
+const otherLang = lang === "fr" ? "en" : "fr";
+const otherPath =
+  lang === "fr"
+    ? `/en${current === "/" ? "/" : current}`
+    : current.replace(/^\/en/, "") || "/";
+---
+
+<header class="sticky top-0 z-40 border-b border-rock-800/80 bg-rock-950/85 backdrop-blur-md">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href={localizePath("/", lang)} class="shrink-0" aria-label="Glow Rock — accueil">
+      <Logo class="h-7 w-auto" />
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden md:block">
+      <ul class="flex items-center gap-7 text-sm font-medium">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={item.active ? "page" : undefined}
+                class:list={[
+                  "transition-colors hover:text-glow-400",
+                  item.active ? "text-glow-400" : "text-rock-200",
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={otherPath}
+        hreflang={otherLang}
+        class="hidden text-sm font-medium text-rock-300 transition-colors hover:text-glow-400 sm:inline"
+        aria-label={`Switch to ${otherLang === "en" ? "English" : "Français"}`}
+      >
+        {otherLang.toUpperCase()}
+      </a>
+      <a href={localizePath("/contact/", lang)} class="btn btn-primary hidden text-sm sm:inline-flex">
+        {t("nav.cta")}
+      </a>
+
+      <!-- Menu mobile (details/summary = zéro JS, accessible) -->
+      <details class="group relative md:hidden">
+        <summary
+          class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-md border border-rock-700 text-rock-100 [&::-webkit-details-marker]:hidden"
+          aria-label="Ouvrir le menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </summary>
+        <div class="absolute right-0 mt-2 w-56 rounded-lg border border-rock-700 bg-rock-900 p-2 shadow-card">
+          <ul class="flex flex-col">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={item.active ? "page" : undefined}
+                    class="block rounded-md px-3 py-2 text-rock-100 hover:bg-rock-800"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li class="mt-1 border-t border-rock-800 pt-2">
+              <a href={otherPath} hreflang={otherLang} class="block rounded-md px-3 py-2 text-rock-300 hover:bg-rock-800">
+                {otherLang === "en" ? "English" : "Français"}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

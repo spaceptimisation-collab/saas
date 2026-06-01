@@ -1,0 +1,56 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import ContactForm from "@/components/ContactForm.tsx";
+import { NAP } from "@/lib/site";
+import { localBusinessSchema } from "@/lib/schema";
+
+const lang = "fr" as const;
+---
+
+<BaseLayout
+  title="Contact — parlons de votre projet"
+  description="Contactez Glow Rock pour faire croître votre marque. Réponse sous 24 h ouvrées. Formulaire, téléphone et email."
+  path="/contact/"
+  schemas={[localBusinessSchema()]}
+>
+  <Breadcrumbs items={[{ name: "Contact", href: "/contact/" }]} />
+
+  <section class="container-page py-12">
+    <p class="eyebrow">Contact</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-extrabold sm:text-5xl">Parlons de votre projet</h1>
+    <p class="mt-5 max-w-2xl text-lg text-rock-300">
+      Décrivez-nous votre objectif : nous revenons vers vous sous 24 h ouvrées avec une
+      première lecture, sans engagement.
+    </p>
+  </section>
+
+  <section class="container-page grid gap-12 pb-8 lg:grid-cols-[1.2fr_1fr]">
+    <div class="card p-8">
+      <ContactForm client:visible lang="fr" />
+    </div>
+
+    <aside class="space-y-8">
+      <div>
+        <h2 class="text-lg font-semibold">Coordonnées</h2>
+        <address class="mt-3 space-y-2 not-italic text-rock-300">
+          <p>{NAP.street}<br />{NAP.postalCode} {NAP.city}</p>
+          <p><a href={`tel:${NAP.phone.replace(/\s/g, "")}`} class="hover:text-glow-400">{NAP.phone}</a></p>
+          <p><a href={`mailto:${NAP.email}`} class="hover:text-glow-400">{NAP.email}</a></p>
+        </address>
+      </div>
+      <div>
+        <h2 class="text-lg font-semibold">Horaires</h2>
+        <p class="mt-3 text-rock-300">Du lundi au vendredi, 9 h – 18 h <span class="text-rock-600">[À REMPLACER]</span></p>
+      </div>
+      <div>
+        <h2 class="text-lg font-semibold">Zone d'intervention</h2>
+        <p class="mt-3 text-rock-300">{NAP.areaServed}, et à distance partout en France.</p>
+      </div>
+      <p class="rounded-lg border border-rock-800 p-4 text-xs text-rock-500">
+        TODO client : créer/réclamer la fiche <strong>Google Business Profile</strong> et
+        veiller à la cohérence stricte du NAP (nom, adresse, téléphone) avec ce site.
+      </p>
+    </aside>
+  </section>
+</BaseLayout>

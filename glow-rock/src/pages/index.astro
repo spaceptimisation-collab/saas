@@ -1,0 +1,168 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CTASection from "@/components/CTASection.astro";
+import Faq from "@/components/Faq.astro";
+import { SERVICES, SITE, NAP } from "@/lib/site";
+import { localBusinessSchema } from "@/lib/schema";
+import { getCollection } from "astro:content";
+
+const lang = "fr" as const;
+
+// Proof points — [À REMPLACER] par des chiffres réels et vérifiables
+const stats = [
+  { value: "[X]", label: "clients accompagnés" },
+  { value: "[X]", label: "ans d'expérience" },
+  { value: "[X]%", label: "de croissance moyenne" },
+  { value: "[X]", label: "projets livrés" },
+];
+
+const process = [
+  { n: "01", title: "Audit & objectifs", desc: "On analyse votre situation et on fixe des objectifs chiffrés." },
+  { n: "02", title: "Stratégie", desc: "Un plan d'action priorisé, aligné avec votre budget et votre cycle de vente." },
+  { n: "03", title: "Exécution", desc: "On déploie, on crée, on optimise — avec un interlocuteur dédié." },
+  { n: "04", title: "Mesure", desc: "Un reporting clair sur les KPI qui comptent, en continu." },
+];
+
+const posts = (await getCollection("blog", (p) => !p.data.draft && p.data.lang === "fr"))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 2);
+
+const faqItems = [
+  { q: "Quels types de clients accompagnez-vous ?", a: "Principalement des PME locales, des créateurs/influenceurs et des startups & scale-ups souhaitant accélérer leur acquisition." },
+  { q: "Intervenez-vous dans ma région ?", a: `Nous accompagnons des clients sur la zone ${NAP.areaServed} et à distance partout en France.` },
+  { q: "Sous combien de temps obtient-on des résultats ?", a: "La publicité payante produit des signaux en quelques semaines ; le SEO et le contenu sur 3 à 6 mois. Nous fixons des jalons réalistes dès le départ." },
+];
+---
+
+<BaseLayout
+  title={`${SITE.name} — ${SITE.tagline.fr}`}
+  description={SITE.description.fr}
+  path="/"
+  hasEn={true}
+  schemas={[localBusinessSchema()]}
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-40 right-0 h-[40rem] w-[40rem] rounded-full bg-glow-500/10 blur-3xl"></div>
+    <div class="container-page relative grid gap-12 py-20 lg:grid-cols-2 lg:items-center lg:py-28">
+      <div>
+        <p class="eyebrow">Agence de marketing · {NAP.areaServed}</p>
+        <h1 class="mt-4 text-4xl font-extrabold sm:text-5xl lg:text-6xl">
+          Faites <span class="text-gradient">briller</span> votre marque,
+          <br class="hidden sm:block" /> sur des bases solides.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-rock-300">
+          Glow Rock combine l'éclat créatif et la rigueur des résultats : stratégie,
+          acquisition et contenu pour une croissance qui dure.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/contact/" class="btn btn-primary">Démarrer un projet</a>
+          <a href="/realisations/" class="btn btn-secondary">Voir nos résultats</a>
+        </div>
+        <p class="mt-4 text-sm text-rock-500">Réponse sous 24 h ouvrées · Sans engagement</p>
+      </div>
+
+      <!-- Carte preuves chiffrées -->
+      <div class="card reveal p-8">
+        <p class="text-sm font-medium text-rock-400">Nos chiffres clés <span class="text-rock-600">[À REMPLACER]</span></p>
+        <dl class="mt-6 grid grid-cols-2 gap-6">
+          {stats.map((s) => (
+            <div>
+              <dt class="sr-only">{s.label}</dt>
+              <dd>
+                <span class="block text-3xl font-extrabold text-glow-400">{s.value}</span>
+                <span class="mt-1 block text-sm text-rock-400">{s.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOS CLIENTS (preuve sociale) -->
+  <section class="border-y border-rock-800 bg-rock-900/40 py-10" aria-label="Ils nous font confiance">
+    <div class="container-page">
+      <p class="text-center text-sm text-rock-500">Ils nous font confiance <span class="text-rock-600">— [À REMPLACER : logos clients réels]</span></p>
+      <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 opacity-70">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <li class="h-8 w-28 rounded bg-rock-700/60" aria-label={`Logo client ${i + 1} [À REMPLACER]`}></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="container-page py-20" aria-labelledby="services-title">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Ce que nous faisons</p>
+      <h2 id="services-title" class="mt-3 text-3xl font-bold sm:text-4xl">Des services orientés résultats</h2>
+      <p class="mt-4 text-rock-300">Chaque levier est pensé pour un objectif business clair. Découvrez le détail sur notre <a href="/services/" class="text-glow-400 underline">page services</a>.</p>
+    </div>
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {SERVICES.map((s) => (
+        <li class="card reveal flex flex-col p-6">
+          <span class="text-2xl" aria-hidden="true">{s.icon}</span>
+          <h3 class="mt-4 text-lg font-semibold"><a href={`/services/${s.slug}/`} class="hover:text-glow-400">{s.title.fr}</a></h3>
+          <p class="mt-2 flex-1 text-sm text-rock-400">{s.benefit.fr}</p>
+          <a href={`/services/${s.slug}/`} class="mt-4 text-sm font-medium text-glow-400 hover:underline">En savoir plus →</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- METHODE -->
+  <section class="border-y border-rock-800 bg-rock-900/40 py-20" aria-labelledby="process-title">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Notre méthode</p>
+        <h2 id="process-title" class="mt-3 text-3xl font-bold sm:text-4xl">Un process clair, des résultats mesurables</h2>
+      </div>
+      <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {process.map((p) => (
+          <li class="reveal">
+            <span class="font-display text-4xl font-extrabold text-rock-700">{p.n}</span>
+            <h3 class="mt-2 text-lg font-semibold">{p.title}</h3>
+            <p class="mt-2 text-sm text-rock-400">{p.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- TEMOIGNAGE (placeholder) -->
+  <section class="container-page py-20" aria-label="Témoignage client">
+    <figure class="card mx-auto max-w-3xl p-10 text-center">
+      <blockquote class="text-xl text-rock-100">
+        « [À REMPLACER : témoignage client réel et authentique. N'inventez aucun avis.] »
+      </blockquote>
+      <figcaption class="mt-6 text-sm text-rock-400">[À REMPLACER : Prénom Nom] — [À REMPLACER : Fonction, Entreprise]</figcaption>
+    </figure>
+  </section>
+
+  <!-- BLOG TEASER -->
+  {posts.length > 0 && (
+    <section class="container-page py-10" aria-labelledby="blog-title">
+      <div class="flex items-end justify-between gap-4">
+        <h2 id="blog-title" class="text-3xl font-bold sm:text-4xl">Nos ressources</h2>
+        <a href="/blog/" class="text-sm font-medium text-glow-400 hover:underline">Tous les articles →</a>
+      </div>
+      <ul class="mt-10 grid gap-6 md:grid-cols-2">
+        {posts.map((post) => (
+          <li class="card reveal p-6">
+            <p class="text-xs text-rock-500">
+              <time datetime={post.data.publishDate.toISOString()}>
+                {post.data.publishDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
+              </time>
+            </p>
+            <h3 class="mt-2 text-lg font-semibold"><a href={`/blog/${post.id}/`} class="hover:text-glow-400">{post.data.title}</a></h3>
+            <p class="mt-2 text-sm text-rock-400">{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <Faq items={faqItems} lang="fr" />
+  <CTASection />
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+import { SITE } from "@/lib/site";
+import { getLangFromUrl, useTranslations, localizePath } from "@/i18n/ui";
+
+interface Crumb {
+  name: string;
+  href: string; // chemin sans préfixe de langue
+}
+interface Props {
+  items: Crumb[]; // sans l'accueil (ajouté automatiquement)
+}
+
+const { items } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const full = [{ name: t("breadcrumb.home"), href: "/" }, ...items];
+---
+
+<nav aria-label="Fil d'Ariane" class="container-page pt-6">
+  <ol class="flex flex-wrap items-center gap-1.5 text-sm text-rock-400">
+    {
+      full.map((c, i) => (
+        <li class="flex items-center gap-1.5">
+          {i > 0 && <span aria-hidden="true" class="text-rock-600">/</span>}
+          {i < full.length - 1 ? (
+            <a href={localizePath(c.href, lang)} class="hover:text-glow-400">
+              {c.name}
+            </a>
+          ) : (
+            <span aria-current="page" class="text-rock-200">
+              {c.name}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: full.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: new URL(localizePath(c.href, lang), SITE.url).href,
+    })),
+  })}
+/>

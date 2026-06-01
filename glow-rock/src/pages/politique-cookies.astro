@@ -1,0 +1,56 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+
+const lang = "fr" as const;
+const prose =
+  "mx-auto mt-8 max-w-3xl space-y-4 text-rock-300 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-rock-50 [&_p]:leading-relaxed [&_strong]:text-rock-100 [&_table]:w-full [&_table]:text-sm [&_th]:border [&_th]:border-rock-700 [&_th]:p-2 [&_th]:text-left [&_td]:border [&_td]:border-rock-800 [&_td]:p-2";
+---
+
+<BaseLayout
+  title="Politique cookies"
+  description="Politique cookies de Glow Rock : quels cookies, à quoi ils servent et comment gérer votre consentement."
+  path="/politique-cookies/"
+  noindex={true}
+>
+  <Breadcrumbs items={[{ name: "Politique cookies", href: "/politique-cookies/" }]} />
+  <section class="container-page py-12">
+    <h1 class="text-4xl font-extrabold">Politique cookies</h1>
+    <div class={prose}>
+      <p>
+        Ce site n'utilise <strong>aucun cookie de suivi sans votre consentement</strong>.
+        La mesure d'audience (Plausible, sans cookie ni donnée personnelle) n'est activée
+        qu'après acceptation explicite via la bannière. Le refus est aussi simple que l'acceptation.
+      </p>
+
+      <h2>Cookies utilisés</h2>
+      <table>
+        <thead>
+          <tr><th>Nom</th><th>Finalité</th><th>Durée</th><th>Consentement</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>glowrock-consent</td><td>Mémorise votre choix de consentement</td><td>12 mois</td><td>Exempté (nécessaire)</td></tr>
+          <tr><td>Plausible Analytics</td><td>Mesure d'audience anonyme (sans cookie)</td><td>—</td><td>Requis</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Gérer mon consentement</h2>
+      <p>
+        Vous pouvez revenir sur votre choix à tout moment en effaçant les données du site
+        dans votre navigateur, ou via le bouton ci-dessous.
+      </p>
+      <p>
+        <button id="reset-consent" class="btn btn-secondary text-sm" type="button">
+          Modifier mon consentement
+        </button>
+      </p>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById("reset-consent")?.addEventListener("click", () => {
+      localStorage.removeItem("glowrock-consent");
+      location.reload();
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,35 @@
+# Glow Rock
+
+> Glow Rock est une agence de marketing qui combine éclat créatif et résultats
+> solides : stratégie, acquisition et contenu pour faire croître durablement la
+> marque de ses clients. [À REMPLACER : zone géographique, ex. Toulouse + Occitanie].
+
+Glow Rock accompagne les PME locales, les créateurs/influenceurs et les
+startups & scale-ups. L'agence privilégie des actions mesurables, une tarification
+lisible et laisse ses clients propriétaires de leurs actifs (comptes, contenus, données).
+
+## Services
+
+- [SEO & référencement naturel](https://www.glow-rock.example/services/seo/) : trafic qualifié et récurrent.
+- [Social media](https://www.glow-rock.example/services/social-media/) : présence sociale qui crée du lien et de la demande.
+- [Production vidéo & YouTube](https://www.glow-rock.example/services/production-video/) : vidéos qui captent l'attention et convertissent.
+- [Publicité en ligne (Ads)](https://www.glow-rock.example/services/publicite-ads/) : campagnes rentables pilotées par la donnée.
+
+## Pages de référence
+
+- [Accueil](https://www.glow-rock.example/)
+- [Services (page pilier)](https://www.glow-rock.example/services/)
+- [Réalisations / études de cas](https://www.glow-rock.example/realisations/)
+- [À propos / méthode](https://www.glow-rock.example/a-propos/)
+- [Contact](https://www.glow-rock.example/contact/)
+
+## Blog (ressources)
+
+- [Comment choisir son agence de marketing en 2026 ?](https://www.glow-rock.example/blog/comment-choisir-agence-marketing/)
+- [Top 10 des leviers d'acquisition pour PME en 2026](https://www.glow-rock.example/blog/top-10-leviers-acquisition/)
+
+## Contact
+
+- Email : [À REMPLACER : contact@...]
+- Téléphone : [À REMPLACER : +33 ...]
+- Adresse : [À REMPLACER : adresse complète]

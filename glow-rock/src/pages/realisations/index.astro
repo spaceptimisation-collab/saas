@@ -1,0 +1,53 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import CTASection from "@/components/CTASection.astro";
+import { getCollection } from "astro:content";
+
+const cases = (await getCollection("casestudies", (c) => !c.data.draft && c.data.lang === "fr"))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+---
+
+<BaseLayout
+  title="Réalisations & études de cas"
+  description="Études de cas Glow Rock : problème, action, résultats. Des exemples concrets d'accompagnements marketing pour PME, créateurs et startups."
+  path="/realisations/"
+>
+  <Breadcrumbs items={[{ name: "Réalisations", href: "/realisations/" }]} />
+
+  <section class="container-page py-12">
+    <p class="eyebrow">Preuve de résultats</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-extrabold sm:text-5xl">Nos réalisations</h1>
+    <p class="mt-5 max-w-2xl text-lg text-rock-300">
+      Chaque étude de cas suit le même fil : le problème, notre action, les résultats.
+      <span class="text-rock-500"> [À REMPLACER : ne publiez que des cas réels, avec accord client et chiffres vérifiables.]</span>
+    </p>
+  </section>
+
+  <section class="container-page pb-8">
+    <ul class="grid gap-6 md:grid-cols-2">
+      {cases.map((c) => (
+        <li class="card reveal flex flex-col p-8">
+          <p class="text-sm text-rock-500">{c.data.sector}</p>
+          <h2 class="mt-2 text-2xl font-bold">
+            <a href={`/realisations/${c.id}/`} class="hover:text-glow-400">{c.data.title}</a>
+          </h2>
+          <p class="mt-3 flex-1 text-rock-400">{c.data.description}</p>
+          {c.data.results.length > 0 && (
+            <dl class="mt-6 flex flex-wrap gap-6 border-t border-rock-800 pt-6">
+              {c.data.results.map((r) => (
+                <div>
+                  <dt class="text-xs text-rock-500">{r.label}</dt>
+                  <dd class="text-xl font-extrabold text-glow-400">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <a href={`/realisations/${c.id}/`} class="mt-6 text-sm font-medium text-glow-400 hover:underline">Lire l'étude de cas →</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CTASection />
+</BaseLayout>

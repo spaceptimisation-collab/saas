@@ -1,0 +1,47 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import { NAP, SITE } from "@/lib/site";
+
+const lang = "fr" as const;
+const prose =
+  "mx-auto mt-8 max-w-3xl space-y-4 text-rock-300 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-rock-50 [&_p]:leading-relaxed [&_strong]:text-rock-100";
+---
+
+<BaseLayout
+  title="Mentions légales"
+  description="Mentions légales du site Glow Rock : éditeur, hébergeur et propriété intellectuelle."
+  path="/mentions-legales/"
+  noindex={true}
+>
+  <Breadcrumbs items={[{ name: "Mentions légales", href: "/mentions-legales/" }]} />
+  <section class="container-page py-12">
+    <h1 class="text-4xl font-extrabold">Mentions légales</h1>
+    <div class={prose}>
+      <p class="text-sm text-rock-500">⚠️ Modèle à compléter avec vos informations légales réelles.</p>
+
+      <h2>Éditeur du site</h2>
+      <p>
+        <strong>{SITE.legalName}</strong><br />
+        [À REMPLACER : forme juridique et capital social]<br />
+        {NAP.street}, {NAP.postalCode} {NAP.city}<br />
+        SIREN/SIRET : [À REMPLACER]<br />
+        TVA intracommunautaire : [À REMPLACER]<br />
+        Téléphone : {NAP.phone} — Email : {NAP.email}<br />
+        Directeur de la publication : [À REMPLACER : nom]
+      </p>
+
+      <h2>Hébergeur</h2>
+      <p>[À REMPLACER : nom de l'hébergeur, adresse et téléphone]</p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        L'ensemble des contenus de ce site (textes, visuels, logo) est la propriété de
+        {SITE.legalName} sauf mention contraire. Toute reproduction sans autorisation est interdite.
+      </p>
+
+      <h2>Responsabilité</h2>
+      <p>[À REMPLACER : clauses de responsabilité et de liens externes.]</p>
+    </div>
+  </section>
+</BaseLayout>

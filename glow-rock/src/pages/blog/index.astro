@@ -1,0 +1,60 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import CTASection from "@/components/CTASection.astro";
+import { getCollection } from "astro:content";
+import { getAuthor } from "@/data/authors";
+
+const posts = (await getCollection("blog", (p) => !p.data.draft && p.data.lang === "fr"))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+
+const templateLabel: Record<string, string> = {
+  standard: "Guide",
+  "top-list": "Classement",
+  comparatif: "Comparatif",
+};
+---
+
+<BaseLayout
+  title="Blog — ressources marketing, SEO & acquisition"
+  description="Le blog de Glow Rock : guides, classements et comparatifs sur le SEO, l'acquisition, le contenu et le marketing pour PME, créateurs et startups."
+  path="/blog/"
+>
+  <Breadcrumbs items={[{ name: "Blog", href: "/blog/" }]} />
+
+  <section class="container-page py-12">
+    <p class="eyebrow">Ressources</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-extrabold sm:text-5xl">Le blog Glow Rock</h1>
+    <p class="mt-5 max-w-2xl text-lg text-rock-300">
+      Des guides actionnables pour faire croître votre marque. Un nouvel article chaque semaine.
+    </p>
+    <p class="mt-3 text-sm">
+      <a href="/rss.xml" class="text-glow-400 hover:underline">Flux RSS</a>
+    </p>
+  </section>
+
+  <section class="container-page pb-8">
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => {
+        const author = getAuthor(post.data.author);
+        return (
+          <li class="card reveal flex flex-col p-6">
+            <div class="flex items-center gap-2 text-xs text-rock-500">
+              <span class="rounded bg-rock-800 px-2 py-0.5 text-glow-400">{templateLabel[post.data.template]}</span>
+              <time datetime={post.data.publishDate.toISOString()}>
+                {post.data.publishDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
+              </time>
+            </div>
+            <h2 class="mt-3 text-lg font-semibold">
+              <a href={`/blog/${post.id}/`} class="hover:text-glow-400">{post.data.title}</a>
+            </h2>
+            <p class="mt-2 flex-1 text-sm text-rock-400">{post.data.description}</p>
+            <p class="mt-4 text-xs text-rock-500">Par {author.name}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <CTASection />
+</BaseLayout>

@@ -1,0 +1,18 @@
+# robots.txt — Glow Rock
+User-agent: *
+Allow: /
+
+# Crawlers IA explicitement autorisés (GEO)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+# [À REMPLACER] domaine de production réel
+Sitemap: https://www.glow-rock.example/sitemap-index.xml

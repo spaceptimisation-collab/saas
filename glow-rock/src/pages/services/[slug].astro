@@ -1,0 +1,104 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import CTASection from "@/components/CTASection.astro";
+import Faq from "@/components/Faq.astro";
+import { SERVICES, SITE } from "@/lib/site";
+import { serviceSchema } from "@/lib/schema";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+
+// Maillage interne : articles liés via mots-clés/tags
+const related = (await getCollection("blog", (p) => !p.data.draft && p.data.lang === "fr")).slice(0, 2);
+const others = SERVICES.filter((s) => s.slug !== service.slug);
+
+const url = `${SITE.url}/services/${service.slug}/`;
+
+const faqItems = [
+  { q: `Combien coûte une prestation de ${service.title.fr.toLowerCase()} ?`, a: "Le tarif dépend du périmètre et de vos objectifs. Nous établissons un devis détaillé reliant chaque ligne à un livrable mesurable. [À REMPLACER : fourchette indicative si pertinent]." },
+  { q: "Quels résultats puis-je attendre ?", a: "Nous fixons des objectifs chiffrés et réalistes dès le départ, puis nous les suivons via un reporting régulier. Nous ne promettons jamais de résultats garantis irréalistes." },
+];
+
+// Bénéfices détaillés — [À REMPLACER] par votre offre réelle
+const benefits = [
+  "Un interlocuteur dédié et un reporting transparent.",
+  "Une méthode reproductible : audit → plan → exécution → mesure.",
+  "Des actions priorisées selon votre budget et votre cycle de vente.",
+  "Vous restez propriétaire de vos comptes, contenus et données.",
+];
+---
+
+<BaseLayout
+  title={`${service.title.fr} — Glow Rock`}
+  description={`${service.tagline.fr} ${service.benefit.fr}`}
+  path={`/services/${service.slug}/`}
+  schemas={[serviceSchema({ name: service.title.fr, description: service.benefit.fr, url })]}
+>
+  <Breadcrumbs
+    items={[
+      { name: "Services", href: "/services/" },
+      { name: service.title.fr, href: `/services/${service.slug}/` },
+    ]}
+  />
+
+  <article>
+    <section class="container-page py-12">
+      <span class="text-4xl" aria-hidden="true">{service.icon}</span>
+      <h1 class="mt-4 max-w-3xl text-4xl font-extrabold sm:text-5xl">{service.title.fr}</h1>
+      <p class="mt-4 max-w-2xl text-xl text-glow-400">{service.tagline.fr}</p>
+      <p class="mt-4 max-w-2xl text-lg text-rock-300">{service.benefit.fr}</p>
+      <div class="mt-8">
+        <a href="/contact/" class="btn btn-primary">Parler de mon projet</a>
+      </div>
+    </section>
+
+    <section class="container-page py-8" aria-labelledby="benefits-title">
+      <h2 id="benefits-title" class="text-2xl font-bold sm:text-3xl">Pourquoi nous confier ce levier ?</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {benefits.map((b) => (
+          <li class="card flex items-start gap-3 p-5">
+            <span class="mt-0.5 text-glow-400" aria-hidden="true">✓</span>
+            <span class="text-rock-200">{b}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="container-page py-8" aria-labelledby="approach-title">
+      <h2 id="approach-title" class="text-2xl font-bold sm:text-3xl">Notre approche</h2>
+      <p class="mt-4 max-w-3xl text-rock-300">
+        [À REMPLACER] Décrivez ici votre méthodologie spécifique pour
+        <strong> {service.title.fr.toLowerCase()}</strong> : diagnostic, livrables,
+        outils, rythme de collaboration et indicateurs suivis. Champ lexical conseillé :
+        {" "}{service.keywords.join(", ")}.
+      </p>
+    </section>
+  </article>
+
+  <!-- Maillage interne -->
+  <section class="container-page py-8" aria-labelledby="related-title">
+    <h2 id="related-title" class="text-xl font-bold">À lire aussi</h2>
+    <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      {related.map((post) => (
+        <li><a href={`/blog/${post.id}/`} class="text-glow-400 hover:underline">{post.data.title}</a></li>
+      ))}
+    </ul>
+    <h2 class="mt-8 text-xl font-bold">Autres services</h2>
+    <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      {others.map((s) => (
+        <li><a href={`/services/${s.slug}/`} class="text-glow-400 hover:underline">{s.title.fr}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <Faq items={faqItems} lang="fr" />
+  <CTASection />
+</BaseLayout>

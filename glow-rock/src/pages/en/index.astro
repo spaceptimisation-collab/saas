@@ -1,0 +1,47 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CTASection from "@/components/CTASection.astro";
+import { SERVICES, SITE, NAP } from "@/lib/site";
+import { localBusinessSchema } from "@/lib/schema";
+
+// Page EN de démonstration de l'i18n (FR à la racine, EN sous /en/).
+// [À REMPLACER] : dupliquer ce modèle pour chaque page si le site bilingue est activé.
+---
+
+<BaseLayout
+  title={`${SITE.name} — ${SITE.tagline.en}`}
+  description={SITE.description.en}
+  path="/"
+  hasEn={true}
+  schemas={[localBusinessSchema()]}
+>
+  <section class="relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-40 right-0 h-[40rem] w-[40rem] rounded-full bg-glow-500/10 blur-3xl"></div>
+    <div class="container-page relative py-20 lg:py-28">
+      <p class="eyebrow">Marketing agency · {NAP.areaServed}</p>
+      <h1 class="mt-4 max-w-3xl text-4xl font-extrabold sm:text-5xl lg:text-6xl">
+        Make your brand <span class="text-gradient">glow</span>, on solid ground.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-rock-300">{SITE.description.en}</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="/en/contact/" class="btn btn-primary">Start a project</a>
+        <a href="/en/realisations/" class="btn btn-secondary">See our results</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-16" aria-labelledby="services-title-en">
+    <h2 id="services-title-en" class="text-3xl font-bold sm:text-4xl">Results-driven services</h2>
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {SERVICES.map((s) => (
+        <li class="card p-6">
+          <span class="text-2xl" aria-hidden="true">{s.icon}</span>
+          <h3 class="mt-4 text-lg font-semibold">{s.title.en}</h3>
+          <p class="mt-2 text-sm text-rock-400">{s.benefit.en}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CTASection />
+</BaseLayout>
